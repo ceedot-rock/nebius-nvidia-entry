@@ -79,7 +79,7 @@ document.getElementById('hire').onclick = async () => {
     const r = await fetch('/api/hire', {
       method: 'POST', headers: {
         'Content-Type': 'application/json',
-        'X-API-Key': {{ api_key | tojson }}
+        'X-API-Key': sessionStorage.getItem('nebius_entry_key') || (sessionStorage.setItem('nebius_entry_key', prompt('Entry API key') || ''), sessionStorage.getItem('nebius_entry_key'))
       },
       body: JSON.stringify({agent_id: selected, task})
     });

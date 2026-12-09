@@ -84,9 +84,9 @@ def _agents_for_display():
 
 @app.route("/")
 def index():
-    return render_template(
-        "index.html", api_key=os.environ.get("NEBIUS_ENTRY_API_KEY", "")
-    )
+    # Never render the shared secret into a public page; the browser
+    # prompts for it and keeps it only in sessionStorage.
+    return render_template("index.html")
 
 
 def _require_api_key():
